@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorios de Soluciones Numéricas de EDPs</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #333;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            max-width: 900px;
+            margin: auto;
+            opacity: 0.95;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            color: #1e3c72;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            color: #2a5298;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #2a5298;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #1e3c72;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 20px;
+            color: #666;
+        }
+
+        .topics {
+            margin-top: 40px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .topics ul {
+            margin-top: 15px;
+            padding-left: 20px;
+        }
+
+        .topics li {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Soluciones Numéricas de EDPs</h1>
+
+    <p>
+        Repositorio de laboratorios desarrollados en Google Colab para el estudio
+        y resolución numérica de Ecuaciones Diferenciales Parciales (EDPs),
+        incluyendo problemas elípticos, parabólicos e hiperbólicos.
+    </p>
+</header>
+
+<div class="container">
+
+    <h2 class="section-title">Laboratorios</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Laboratorio 1</h3>
+
+            <p>
+                Implementación y análisis de métodos numéricos para la resolución
+                de EDPs. Incluye visualización de resultados, comparación con
+                soluciones analíticas y estudio de estabilidad.
+            </p>
+
+            <a href="laboratorio1/" class="btn">
+                Ver laboratorio
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>Laboratorio 2</h3>
+
+            <p>
+                Desarrollo de esquemas numéricos avanzados para problemas de
+                difusión, transporte y propagación de ondas.
+            </p>
+
+            <a href="laboratorio2/" class="btn">
+                Ver laboratorio
+            </a>
+        </div>
+
+    </div>
+
+    <div class="topics">
+        <h2>Temáticas abordadas</h2>
+
+        <ul>
+            <li>EDPs Elípticas (Ecuación de Laplace y Poisson).</li>
+            <li>EDPs Parabólicas (Ecuación del Calor).</li>
+            <li>EDPs Hiperbólicas (Ecuación de Advección y Ondas).</li>
+            <li>Diferencias Finitas.</li>
+            <li>Análisis de estabilidad y convergencia.</li>
+            <li>Comparación entre soluciones numéricas y analíticas.</li>
+            <li>Visualización y animación de resultados.</li>
+        </ul>
+    </div>
+
+</div>
+
+<footer>
+    <p>
+        Repositorio académico de Soluciones Numéricas de Ecuaciones Diferenciales Parciales.
+    </p>
+</footer>
+
+</body>
+</html>
