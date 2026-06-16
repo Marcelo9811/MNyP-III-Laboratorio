@@ -4,59 +4,51 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Laboratorios de Soluciones Numéricas de EDPs</title>
-
     <style>
+        /* Mismos estilos que tenías (se mantienen igual) */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
         }
-
         body {
             background: #f4f6f9;
             color: #333;
             min-height: 100vh;
         }
-
         header {
             background: linear-gradient(135deg, #1e3c72, #2a5298);
             color: white;
             padding: 3rem 1rem;
             text-align: center;
         }
-
         header h1 {
             font-size: 2.5rem;
             margin-bottom: 0.8rem;
         }
-
         header p {
             font-size: 1.1rem;
             max-width: 900px;
             margin: auto;
             opacity: 0.95;
         }
-
         .container {
             max-width: 1100px;
             margin: 40px auto;
             padding: 0 20px;
         }
-
         .section-title {
             text-align: center;
             margin-bottom: 30px;
             font-size: 2rem;
             color: #1e3c72;
         }
-
         .cards {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 25px;
         }
-
         .card {
             background: white;
             border-radius: 12px;
@@ -64,22 +56,18 @@
             box-shadow: 0 4px 12px rgba(0,0,0,0.08);
             transition: 0.3s;
         }
-
         .card:hover {
             transform: translateY(-5px);
             box-shadow: 0 8px 18px rgba(0,0,0,0.15);
         }
-
         .card h3 {
             color: #2a5298;
             margin-bottom: 10px;
         }
-
         .card p {
             line-height: 1.6;
             margin-bottom: 20px;
         }
-
         .btn {
             display: inline-block;
             text-decoration: none;
@@ -89,18 +77,15 @@
             border-radius: 6px;
             transition: 0.3s;
         }
-
         .btn:hover {
             background: #1e3c72;
         }
-
         footer {
             text-align: center;
             margin-top: 60px;
             padding: 20px;
             color: #666;
         }
-
         .topics {
             margin-top: 40px;
             background: white;
@@ -108,12 +93,10 @@
             border-radius: 12px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.08);
         }
-
         .topics ul {
             margin-top: 15px;
             padding-left: 20px;
         }
-
         .topics li {
             margin-bottom: 10px;
         }
@@ -123,7 +106,6 @@
 
 <header>
     <h1>Soluciones Numéricas de EDPs</h1>
-
     <p>
         Repositorio de laboratorios desarrollados en Google Colab para el estudio
         y resolución numérica de Ecuaciones Diferenciales Parciales (EDPs),
@@ -132,43 +114,12 @@
 </header>
 
 <div class="container">
-
     <h2 class="section-title">Laboratorios</h2>
-
-    <div class="cards">
-
-        <div class="card">
-            <h3>Laboratorio 1</h3>
-
-            <p>
-                Implementación y análisis de métodos numéricos para la resolución
-                de EDPs. Incluye visualización de resultados, comparación con
-                soluciones analíticas y estudio de estabilidad.
-            </p>
-
-            <a href="laboratorio1/" class="btn">
-                Ver laboratorio
-            </a>
-        </div>
-
-        <div class="card">
-            <h3>Laboratorio 2</h3>
-
-            <p>
-                Desarrollo de esquemas numéricos avanzados para problemas de
-                difusión, transporte y propagación de ondas.
-            </p>
-
-            <a href="laboratorio2/" class="btn">
-                Ver laboratorio
-            </a>
-        </div>
-
-    </div>
+    <!-- Aquí se insertarán dinámicamente las tarjetas -->
+    <div id="cards-container" class="cards"></div>
 
     <div class="topics">
         <h2>Temáticas abordadas</h2>
-
         <ul>
             <li>EDPs Elípticas (Ecuación de Laplace y Poisson).</li>
             <li>EDPs Parabólicas (Ecuación del Calor).</li>
@@ -179,7 +130,6 @@
             <li>Visualización y animación de resultados.</li>
         </ul>
     </div>
-
 </div>
 
 <footer>
@@ -187,6 +137,83 @@
         Repositorio académico de Soluciones Numéricas de Ecuaciones Diferenciales Parciales.
     </p>
 </footer>
+
+<script>
+    // ⚠️ CAMBIA ESTOS VALORES POR TU USUARIO Y NOMBRE DE REPOSITORIO
+    const GITHUB_USER = "Marcelo9811";
+    const REPO_NAME = "MNyP-III-Laboratorio";
+
+    // Obtiene la descripción desde un archivo 'descripcion.txt' dentro de la carpeta
+    async function obtenerDescripcionCarpeta(nombreCarpeta) {
+        try {
+            const url = `https://api.github.com/repos/${GITHUB_USER}/${REPO_NAME}/contents/${nombreCarpeta}`;
+            const respuesta = await fetch(url);
+            if (!respuesta.ok) return "";
+            const contenidos = await respuesta.json();
+            // Busca un archivo que se llame descripcion.txt (o description.txt)
+            const archivoDesc = contenidos.find(
+                item => item.name === "descripcion.txt" || item.name === "description.txt"
+            );
+            if (archivoDesc && archivoDesc.download_url) {
+                const descResp = await fetch(archivoDesc.download_url);
+                if (descResp.ok) {
+                    const texto = await descResp.text();
+                    return texto.trim();
+                }
+            }
+        } catch (error) {
+            console.error("Error al obtener descripción de", nombreCarpeta, error);
+        }
+        return "";
+    }
+
+    // Construye las tarjetas dinámicamente
+    async function cargarLaboratorios() {
+        const contenedor = document.getElementById("cards-container");
+        contenedor.innerHTML = "<p style='text-align:center;'>Cargando laboratorios…</p>";
+
+        try {
+            const respuesta = await fetch(
+                `https://api.github.com/repos/${GITHUB_USER}/${REPO_NAME}/contents/`
+            );
+            if (!respuesta.ok) throw new Error("No se pudo acceder a la API de GitHub");
+
+            const datos = await respuesta.json();
+            // Filtramos solo las carpetas
+            const carpetas = datos.filter(item => item.type === "dir");
+
+            // Por cada carpeta obtenemos su descripción (si existe)
+            const tarjetas = await Promise.all(
+                carpetas.map(async (carpeta) => {
+                    const descripcion = await obtenerDescripcionCarpeta(carpeta.name);
+                    return {
+                        nombre: carpeta.name,
+                        descripcion: descripcion || "Descripción no disponible."
+                    };
+                })
+            );
+
+            // Generamos el HTML de las tarjetas
+            contenedor.innerHTML = tarjetas
+                .map(
+                    tarjeta => `
+                <div class="card">
+                    <h3>${tarjeta.nombre}</h3>
+                    <p>${tarjeta.descripcion}</p>
+                    <a href="${tarjeta.nombre}/" class="btn">Ver laboratorio</a>
+                </div>`
+                )
+                .join("");
+        } catch (error) {
+            contenedor.innerHTML =
+                "<p style='color:red;'>Error al cargar los laboratorios. Revisa la consola.</p>";
+            console.error(error);
+        }
+    }
+
+    // Al cargar la página ejecutamos la función
+    document.addEventListener("DOMContentLoaded", cargarLaboratorios);
+</script>
 
 </body>
 </html>
